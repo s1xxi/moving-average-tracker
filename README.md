@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# LEVEL · SMA Break Scanner
 
-## Getting Started
+A Vercel-ready Next.js site that ranks your watchlist by distance from the **8**, **10**, and **21-day** simple moving averages.
 
-First, run the development server:
+Your ticker list is saved in the browser (`localStorage`), so adds/removes stick across refreshes.
+
+## Stack
+
+- Next.js App Router
+- Tailwind CSS
+- `yahoo-finance2` (server-side Yahoo Finance data)
+
+## Local development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Deploy to Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Push this folder to a GitHub repo.
+2. Import the repo in [Vercel](https://vercel.com/new).
+3. Deploy with the default Next.js settings (no env vars required).
 
-## Learn More
+Or from the CLI:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npx vercel
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Notes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Scans run through `/api/scan` so Yahoo requests stay server-side.
+- Hobby plans may time out on very large lists; keep the watchlist under ~120 symbols.
+- The default list matches your original Gradio watchlist and can be reset anytime.
